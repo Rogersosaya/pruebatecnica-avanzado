@@ -7,11 +7,15 @@ specifies that any user authenticated via an API key can "create", "read",
 "update", and "delete" any "Todo" records.
 =========================================================================*/
 const schema = a.schema({
-  Todo: a
+  Caso: a
     .model({
-      content: a.string(),
+      nombre: a.string().required(),
+      descripcion: a.string(),
+      estado: a.string().required(), // Ej: "abierto", "cerrado", etc.
     })
-    .authorization((allow) => [allow.publicApiKey()]),
+    .authorization(allow => [
+      allow.owner(),                 // Solo propietario puede CRUD
+    ])
 });
 
 export type Schema = ClientSchema<typeof schema>;
@@ -19,7 +23,7 @@ export type Schema = ClientSchema<typeof schema>;
 export const data = defineData({
   schema,
   authorizationModes: {
-    defaultAuthorizationMode: "apiKey",
+    defaultAuthorizationMode: "userPool",
     apiKeyAuthorizationMode: {
       expiresInDays: 30,
     },
