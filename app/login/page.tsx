@@ -16,6 +16,7 @@ I18n.putVocabulariesForLanguage("es", translations.es);
 I18n.setLanguage("es");
 
 
+
 function RedirectToApp() {
   const router = useRouter();
 
