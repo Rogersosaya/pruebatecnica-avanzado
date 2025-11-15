@@ -1,35 +1,37 @@
 "use client";
 
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Amplify } from "aws-amplify";
 import outputs from "@/amplify_outputs.json";
-import { Authenticator, useAuthenticator } from "@aws-amplify/ui-react";
-import { useRouter } from "next/navigation";
+import { Authenticator } from "@aws-amplify/ui-react";
+import { I18n } from "aws-amplify/utils";
 
-// Configurar Amplify en el cliente
+import "@aws-amplify/ui-react/styles.css";
+import { translations } from "@aws-amplify/ui";
+
 Amplify.configure(outputs);
 
-function AuthenticatorWrapper() {
-  const { authStatus } = useAuthenticator((context) => [context.authStatus]);
+I18n.putVocabulariesForLanguage("es", translations.es);
+I18n.setLanguage("es");
+
+
+function RedirectToApp() {
   const router = useRouter();
 
   useEffect(() => {
-    if (authStatus === "authenticated") {
-      router.push("/");
-    }
-  }, [authStatus, router]);
+    router.replace("/");
+  }, [router]);
 
-  return <Authenticator />;
+  return null;
 }
 
-export default function Login() {
+export default function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 px-4">
-      <div className="w-full max-w-md">
-        <Authenticator.Provider>
-          <AuthenticatorWrapper />
-        </Authenticator.Provider>
-      </div>
+      <Authenticator className="amplify-authenticator">
+        {() => <RedirectToApp />}
+      </Authenticator>
     </div>
   );
 }

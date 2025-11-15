@@ -10,7 +10,7 @@ const schema = a.schema({
   Caso: a
     .model({
       nombre: a.string().required(),
-      descripcion: a.string(),
+      descripcion: a.string().required(),
       estado: a.string().required(), // Ej: "abierto", "cerrado", etc.
     })
     .authorization(allow => [

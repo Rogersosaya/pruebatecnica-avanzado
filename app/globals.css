@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+
+  --color-secondary: #d1d5db;
+  --color-secondary-dark: #9ca3af;
+
+  --color-danger: #ef4444;
+  --color-danger-dark: #dc2626;
+}
 
 html,
 body {
@@ -10,8 +20,8 @@ body {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -26,4 +36,31 @@ body {
     background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
     color: #f3f4f6;
   }
+}
+
+/* Amplify UI overrides: use theme primary color */
+/* These selectors cover common Amplify class names for buttons/tabs so the Authenticator
+   uses your `--color-primary` from @theme. `!important` ensures override after
+   the library stylesheet. */
+[data-amplify-authenticator] {
+  /* layout */
+  --amplify-components-authenticator-router-box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+  --amplify-components-authenticator-router-border-width: 0;
+  --amplify-components-authenticator-form-padding: var(--amplify-space-medium) var(--amplify-space-xl) var(--amplify-space-xl);
+
+  /* primary button */
+  --amplify-components-button-primary-background-color: var(--color-primary);
+  --amplify-components-button-primary-border-color: var(--color-primary);
+  --amplify-components-button-primary-hover-background-color: var(--color-primary-dark);
+
+  /* focus / rings */
+  --amplify-components-fieldcontrol-focus-box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent);
+
+  /* tabs / nav */
+  --amplify-components-tabs-item-active-border-color: var(--color-primary);
+  --amplify-components-tabs-item-color: var(--color-secondary-dark);
+  --amplify-components-tabs-item-active-color: var(--color-primary);
+
+  /* links */
+  --amplify-components-button-link-color: var(--color-primary);
 }
