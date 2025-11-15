@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import './globals.css'
+import { Amplify } from 'aws-amplify';
+import outputs from '@/amplify_outputs.json';
+import '@aws-amplify/ui-react/styles.css';
 
 const inter = Inter({ subsets: ["latin"] });
+
+Amplify.configure(outputs);
 
 export const metadata: Metadata = {
   title: "Create Next App",
