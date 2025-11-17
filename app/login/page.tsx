@@ -10,6 +10,7 @@ import { I18n } from "aws-amplify/utils";
 import "@aws-amplify/ui-react/styles.css";
 import { translations } from "@aws-amplify/ui";
 
+// Inicializa Amplify en esta ruta para garantizar que Authenticator use la misma config
 Amplify.configure(outputs);
 
 I18n.putVocabulariesForLanguage("es", translations.es);
@@ -21,6 +22,7 @@ function RedirectToApp() {
   const router = useRouter();
 
   useEffect(() => {
+    // Amplify redirige aquí tras autenticarse; mandamos al dashboard principal
     router.replace("/");
   }, [router]);
 

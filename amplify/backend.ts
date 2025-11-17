@@ -2,11 +2,12 @@ import { defineBackend } from '@aws-amplify/backend';
 import { auth } from './auth/resource.js';
 import { data } from './data/resource.js';
 
+// Expone las piezas del backend Amplify (auth + data) al CLI y a la app
 const backend = defineBackend({
   auth,
   data,
 })
 
 const { cfnUserPool } = backend.auth.resources.cfnResources
-// an empty array denotes "email" and "phone_number" cannot be used as a username
+
 cfnUserPool.usernameAttributes = []

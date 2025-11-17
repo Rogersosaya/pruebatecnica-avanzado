@@ -13,7 +13,7 @@ type Props = {
 };
 
 export default function CasoModal({ open, initialData, onClose, onSave, isLoading }: Props) {
- 
+  // Campos controlados del formulario; se reinician cada vez que el modal abre
   const [form, setForm] = useState<Caso>({
     nombre: "",
     descripcion: "",
@@ -46,6 +46,7 @@ export default function CasoModal({ open, initialData, onClose, onSave, isLoadin
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     if (!validate()) return;
+    // onSave se delega al contenedor para decidir si crea o actualiza
     await onSave({ nombre: nombre.trim(), descripcion: descripcion.trim(), estado });
   }
 

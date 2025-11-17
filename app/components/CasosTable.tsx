@@ -13,6 +13,7 @@ type Props = {
 };
 
 export default function CasosTable({ casos, onEdit, onDelete, isLoading, isFetching }: Props) {
+  // La tabla muestra tres estados: cargando, vacío o listado
   return (
     <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg overflow-hidden">
       {isFetching ? (

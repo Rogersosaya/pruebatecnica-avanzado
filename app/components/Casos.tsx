@@ -14,6 +14,7 @@ import Button from './Button';
 import { Caso, EstadoCaso } from "../types/Caso";
 
 
+// Cliente DataStore generado por Amplify para ejecutar operaciones en el modelo Caso
 const client = generateClient<Schema>();
 
 export default function Casos() {
@@ -25,6 +26,7 @@ export default function Casos() {
   const [loadingCasos, setLoadingCasos] = useState(true);
 
   useEffect(() => {
+    // observeQuery escucha cambios en tiempo real y mantiene la tabla sincronizada
     setLoadingCasos(true);
     const sub = client.models.Caso.observeQuery().subscribe({
       next: (data) => {
@@ -64,6 +66,7 @@ export default function Casos() {
     try {
       setIsLoading(true);
       if (editData) {
+        // Si hay editData, se trata de una edición y se envía el id al update
         await client.models.Caso.update({
           id: editData.id!,
           nombre: data?.nombre ?? editData.nombre,
@@ -80,6 +83,7 @@ export default function Casos() {
           confirmButtonColor: 'var(--color-primary)',
         });
       } else {
+        // En modo creación basta con enviar los campos requeridos
         await client.models.Caso.create({
           nombre: data!.nombre,
           descripcion: data!.descripcion,
@@ -122,6 +126,7 @@ export default function Casos() {
       });
 
       if (result.isConfirmed) {
+        // Amplify elimina por id y observeQuery quitará el registro del estado
         await client.models.Caso.delete({ id });
         await Swal.fire({
           title: '¡Eliminado!',

@@ -9,6 +9,7 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   className?: string;
 };
 
+// Tailwind classes centralizadas por variante para mantener consistencia visual
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
     "bg-primary hover:bg-primary-dark active:bg-blue-800 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",

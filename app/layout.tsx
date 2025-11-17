@@ -7,6 +7,7 @@ import '@aws-amplify/ui-react/styles.css';
 
 const inter = Inter({ subsets: ["latin"] });
 
+// Configura Amplify una sola vez en el layout raíz para que todo Next app use los mismos endpoints
 Amplify.configure(outputs);
 
 export const metadata: Metadata = {

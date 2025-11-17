@@ -3,6 +3,7 @@ export enum EstadoCaso {
   CERRADO = "cerrado",
 }
 
+// Objeto base que consume la app y el cliente de Amplify Data (id es opcional al crear)
 export type Caso = {
   id?: string;
   nombre: string;

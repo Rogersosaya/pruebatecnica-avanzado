@@ -30,8 +30,10 @@ export default function HomePage() {
             ? signInDetails.loginId
             : undefined;
 
+        // Persistimos la info mínima del usuario autenticado para mostrarla en la UI
         setUser({ username, userId, email });
       } catch {
+        // Si no hay sesión vigente, redirige al flujo de login
         router.replace("/login");
       } finally {
         setLoading(false);
@@ -43,6 +45,7 @@ export default function HomePage() {
 
   const handleSignOut = async () => {
     try {
+      // Amplify cierra tanto la sesión local como la del User Pool
       await signOut();
     } finally {
       router.replace("/login");

@@ -1,25 +1,29 @@
-## AWS Amplify Next.js (App Router) Starter Template
+🚀 Deploy con AWS Amplify
+# Instalar dependencias
+npm install
 
-This repository provides a starter template for creating applications using Next.js (App Router) and AWS Amplify, emphasizing easy setup for authentication, API, and database capabilities.
+📤 Subir a GitHub
 
-## Overview
+Sube este proyecto a tu repositorio de GitHub.
 
-This template equips you with a foundational Next.js application integrated with AWS Amplify, streamlined for scalability and performance. It is ideal for developers looking to jumpstart their project with pre-configured AWS services like Cognito, AppSync, and DynamoDB.
+🌩️ Despliegue en AWS Amplify
 
-## Features
+Entra a AWS Amplify.
 
-- **Authentication**: Setup with Amazon Cognito for secure user authentication.
-- **API**: Ready-to-use GraphQL endpoint with AWS AppSync.
-- **Database**: Real-time database powered by Amazon DynamoDB.
+Conecta tu cuenta de GitHub y selecciona el repositorio del proyecto.
 
-## Deploying to AWS
+Sigue las indicaciones y despliega.
 
-For detailed instructions on deploying your application, refer to the [deployment section](https://docs.amplify.aws/nextjs/start/quickstart/nextjs-app-router-client-components/#deploy-a-fullstack-app-to-aws) of our documentation.
 
-## Security
+🚀 Ejecución local
 
-See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more information.
+Una vez desplegado, ve a:
+Recursos de backend implementados → Descargar amplify_outputs.json
 
-## License
+Coloca ese archivo en la raíz del proyecto.
 
-This library is licensed under the MIT-0 License. See the LICENSE file.
+npm run dev
+
+🌐 Ejemplo desplegado
+
+https://main.dzsa7ly67mpbk.amplifyapp.com/
