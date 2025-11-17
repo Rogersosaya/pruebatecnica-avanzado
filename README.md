@@ -27,3 +27,8 @@ npm run dev
 🌐 Ejemplo desplegado
 
 https://main.dzsa7ly67mpbk.amplifyapp.com/
+
+💌 Correo temporal para pruebas de autenticación
+
+Página que brinda correos temporales y envía códigos de verificación:
+https://10minutemail.com/
